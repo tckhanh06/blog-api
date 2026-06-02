@@ -1,3 +1,4 @@
+import { verifyToken } from "../utils/jwt.js";
 
 
 export const authMiddleware = (req, res, next) => {
@@ -18,6 +19,10 @@ export const authMiddleware = (req, res, next) => {
             message: 'Unauthorized'
         })
     }
-    req.token = token;
+
+    const decoded = verifyToken(token, process.env.JWT_SECRET_KEY);
+
+    req.user = decoded;
+    // req.token = token;
     next();
 }
