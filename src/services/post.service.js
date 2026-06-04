@@ -27,6 +27,9 @@ export const getPosts = async (limit = 10, page = 1) => {
                     }
                 },
                 comments: true
+            },
+            orderBy: {
+                createAt: 'desc'
             }
         }),
         prisma.post.count()
@@ -59,7 +62,20 @@ export const getPostById = async (id) => {
                     role: true
                 }
             },
-            comments: true
+            comments: {
+                select: {
+                    id: true,
+                    content: true,
+                    createAt: true,
+                    user: {
+                        select: {
+                            id: true,
+                            name: true,
+                            email: true
+                        }
+                    }
+                }
+            }
         }
     })
 }

@@ -36,7 +36,7 @@ export const getPostsController = async (req, res, next) => {
 }
 
 export const getPostByIdController = async (req, res, next) => {
-    const postId = req.params.id;
+    const postId = parseInt(req.params.id);
     try {
         const post = await getPostById(postId);
         if (!post) {

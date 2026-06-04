@@ -1,12 +1,14 @@
 import express from 'express';
 import { createPostController, getPostByIdController, getPostsController, updatePostController, deletePostController } from '../controllers/post.controller.js';
+import { validate } from '../middlewares/validate.middleware.js';
+import { createPostSchema, deletePostSchema, getPostByIdSchema, updatePostSchema } from '../validations/post.validation.js';
 
 const router = express.Router()
 
-router.post('/', createPostController)
-router.get('/', getPostsController)
-router.get('/:id', getPostByIdController)
-router.put('/:id', updatePostController)
-router.delete('/:id', deletePostController)
+router.post('/posts', validate({body: createPostSchema}), createPostController)
+router.get('/posts',  getPostsController)
+router.get('/posts/:id', validate({params: getPostByIdSchema}), getPostByIdController)
+router.put('/posts/:id', validate({params: updatePostSchema}), updatePostController)
+router.delete('/posts/:id', validate({params: deletePostSchema}), deletePostController)
 
 export default router
