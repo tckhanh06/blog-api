@@ -11,7 +11,7 @@ export const generateAccessToken = (payload) => {
 
 export const generateRefreshToken = (payload) => {
     const refreshToken = jwt.sign(
-        payload,
+        payload, // Dữ liệu cần mã hóa trong token
         process.env.JWT_REFRESH_SECRET_KEY,
         { expiresIn: '7d' }
     );
@@ -23,6 +23,6 @@ export const verifyToken = (token, secretKey) => {
         const decoded = jwt.verify(token, secretKey);
         return decoded;
     } catch (error) {
-        throw new Error('Invalid token or token expired');
+        throw error; // Ném lỗi để middleware xử lý
     }
 }

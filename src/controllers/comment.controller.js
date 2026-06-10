@@ -1,4 +1,4 @@
-import { createComment, getCommentsByPostId } from '../services/comment.service.js';
+import { createComment, deleteComment, getCommentsByPostId } from '../services/comment.service.js';
 
 export const createCommentController = async (req, res, next) => {
     const data = {
@@ -18,7 +18,9 @@ export const getCommentsByPostIdController = async (req, res, next) => {
     const postId = req.params.postId
     try {
         const comments = await getCommentsByPostId(postId)
-        res.status(200).json(comments)
+        res.status(200).json({ 
+            success: true,
+            comments })
     } catch (error) {
         next(error)
     }

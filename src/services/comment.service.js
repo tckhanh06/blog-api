@@ -21,7 +21,8 @@ export const getCommentsByPostId = async (postId) => {
         where: { id: Number(postId) }
     })
     if (!post) {
-        throw new Error('Post not found')
+        // throw new Error('Post not found')
+        return ['Post not found']
     }
     return await prisma.comment.findMany({
         where: { postId: Number(postId) },
